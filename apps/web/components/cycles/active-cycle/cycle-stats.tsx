@@ -20,7 +20,7 @@ import type { ICycle } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
 // ui
 import { Loader } from "@plane/blocks/skeleton";
-import { renderFormattedDate, renderFormattedDateWithoutYear, getFileURL } from "@plane/utils";
+import { renderFormattedDate, renderFormattedDateWithoutYear, getFileURL, getThemeMode } from "@plane/utils";
 // assets
 import darkAssigneeAsset from "@/app/assets/empty-state/active-cycle/assignee-dark.webp?url";
 import lightAssigneeAsset from "@/app/assets/empty-state/active-cycle/assignee-light.webp?url";
@@ -64,9 +64,9 @@ export const ActiveCycleStats = observer(function ActiveCycleStats(props: Active
   // plane hooks
   const { t } = useTranslation();
   // derived values
-  const priorityResolvedPath = resolvedTheme === "light" ? lightPriorityAsset : darkPriorityAsset;
-  const assigneesResolvedPath = resolvedTheme === "light" ? lightAssigneeAsset : darkAssigneeAsset;
-  const labelsResolvedPath = resolvedTheme === "light" ? lightLabelAsset : darkLabelAsset;
+  const priorityResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightPriorityAsset : darkPriorityAsset;
+  const assigneesResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightAssigneeAsset : darkAssigneeAsset;
+  const labelsResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightLabelAsset : darkLabelAsset;
 
   const {
     issues: { fetchNextActiveCycleIssues },

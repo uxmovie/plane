@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogMain } from "@makeplane/propel/components/
 import { setToast } from "@plane/blocks/toast";
 import type { ISearchIssueResponse } from "@plane/types";
 import { Loader } from "@plane/blocks/skeleton";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkIssuesAsset from "@/app/assets/empty-state/search/issues-dark.webp?url";
 import lightIssuesAsset from "@/app/assets/empty-state/search/issues-light.webp?url";
@@ -51,8 +52,8 @@ export function SelectDuplicateInboxIssueModal(props: Props) {
   const { t } = useTranslation();
   // derived values
   const debouncedSearchTerm: string = useDebounce(query, 500);
-  const searchResolvedPath = resolvedTheme === "light" ? lightSearchAsset : darkSearchAsset;
-  const issuesResolvedPath = resolvedTheme === "light" ? lightIssuesAsset : darkIssuesAsset;
+  const searchResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightSearchAsset : darkSearchAsset;
+  const issuesResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightIssuesAsset : darkIssuesAsset;
 
   useEffect(() => {
     if (!isOpen || !workspaceSlug || !projectId) return;

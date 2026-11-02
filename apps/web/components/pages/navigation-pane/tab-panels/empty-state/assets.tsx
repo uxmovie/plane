@@ -7,6 +7,7 @@
 import { useTheme } from "next-themes";
 // plane imports
 import { useTranslation } from "@plane/i18n";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkAssetsAsset from "@/app/assets/empty-state/wiki/navigation-pane/assets-dark.webp?url";
 import lightAssetsAsset from "@/app/assets/empty-state/wiki/navigation-pane/assets-light.webp?url";
@@ -15,7 +16,7 @@ export function PageNavigationPaneAssetsTabEmptyState() {
   // theme hook
   const { resolvedTheme } = useTheme();
   // asset resolved path
-  const resolvedPath = resolvedTheme === "light" ? lightAssetsAsset : darkAssetsAsset;
+  const resolvedPath = getThemeMode(resolvedTheme) === "light" ? lightAssetsAsset : darkAssetsAsset;
   // translation
   const { t } = useTranslation();
 

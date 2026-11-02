@@ -4,7 +4,15 @@
  * See the LICENSE file for details.
  */
 
-export const THEMES = ["light", "dark", "light-contrast", "dark-contrast", "custom"];
+export const THEMES = [
+  "light",
+  "dark",
+  "light-contrast",
+  "dark-contrast",
+  "solid-glass-dark",
+  "solid-glass-light",
+  "custom",
+];
 
 export interface I_THEME_OPTION {
   key: string;
@@ -72,6 +80,28 @@ export const THEME_OPTIONS: I_THEME_OPTION[] = [
       border: "#FFFFFF",
       color1: "#030303",
       color2: "#3A8BE9",
+    },
+  },
+  {
+    key: "solid_glass_dark",
+    value: "solid-glass-dark",
+    i18n_label: "Solid Glass (Dark)",
+    type: "dark",
+    icon: {
+      border: "#2E2E2E",
+      color1: "#0D0D0D",
+      color2: "#EBEBEB",
+    },
+  },
+  {
+    key: "solid_glass_light",
+    value: "solid-glass-light",
+    i18n_label: "Solid Glass (Light)",
+    type: "light",
+    icon: {
+      border: "#C1C4CB",
+      color1: "#E4E6EB",
+      color2: "#161616",
     },
   },
   {

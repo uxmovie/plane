@@ -49,6 +49,9 @@ export { normalizeHexColor, validateHexColor } from "./color-validation";
 // Theme inversion (dark mode)
 export { getBrandMapping, getNeutralMapping, invertPalette } from "./theme-inversion";
 
+// Theme mode (light/dark) resolution from theme name
+export { getThemeMode, type TThemeMode } from "./theme-mode";
+
 // Constants
 export {
   BASELINE_LIGHTNESS_MAP,

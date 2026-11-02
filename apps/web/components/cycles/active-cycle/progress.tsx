@@ -13,6 +13,7 @@ import type { TWorkItemFilterCondition } from "@plane/shared-state";
 import { LinearProgress } from "@makeplane/propel/components/linear-progress";
 import type { ICycle } from "@plane/types";
 import { Loader } from "@plane/blocks/skeleton";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkProgressAsset from "@/app/assets/empty-state/active-cycle/progress-dark.webp?url";
 import lightProgressAsset from "@/app/assets/empty-state/active-cycle/progress-light.webp?url";
@@ -44,7 +45,7 @@ export const ActiveCycleProgress = observer(function ActiveCycleProgress(props: 
         backlog: cycle?.backlog_issues,
       }
     : {};
-  const resolvedPath = resolvedTheme === "light" ? lightProgressAsset : darkProgressAsset;
+  const resolvedPath = getThemeMode(resolvedTheme) === "light" ? lightProgressAsset : darkProgressAsset;
 
   return cycle && cycle.hasOwnProperty("started_issues") ? (
     <div className="flex min-h-[17rem] flex-col gap-5 rounded-lg border border-subtle bg-surface-1 px-3.5 py-4">

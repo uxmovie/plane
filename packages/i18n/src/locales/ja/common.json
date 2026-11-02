@@ -84,6 +84,8 @@
   "dark": "ダーク",
   "light_contrast": "ライトハイコントラスト",
   "dark_contrast": "ダークハイコントラスト",
+  "solid_glass_dark": "Solid Glass (ダーク)",
+  "solid_glass_light": "Solid Glass (ライト)",
   "custom": "カスタムテーマ",
   "select_your_theme": "テーマを選択",
   "customize_your_theme": "テーマをカスタマイズ",

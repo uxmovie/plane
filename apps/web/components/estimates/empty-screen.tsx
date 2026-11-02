@@ -7,6 +7,7 @@
 import { useTheme } from "next-themes";
 // plane imports
 import { useTranslation } from "@plane/i18n";
+import { getThemeMode } from "@plane/utils";
 // components
 import { DetailedEmptyState } from "@/components/empty-state/detailed-empty-state-root";
 
@@ -21,7 +22,7 @@ export function EstimateEmptyScreen(props: TEstimateEmptyScreen) {
 
   const { t } = useTranslation();
 
-  const resolvedPath = `/empty-state/project-settings/estimates-${resolvedTheme === "light" ? "light" : "dark"}.png`;
+  const resolvedPath = `/empty-state/project-settings/estimates-${getThemeMode(resolvedTheme) === "light" ? "light" : "dark"}.png`;
   return (
     <DetailedEmptyState
       title={""}

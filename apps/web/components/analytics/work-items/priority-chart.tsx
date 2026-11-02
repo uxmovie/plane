@@ -20,6 +20,7 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { BarChart } from "@plane/blocks/charts/bar-chart";
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
 import type { TBarItem, TChart, TChartDatum, ChartXAxisProperty, ChartYAxisMetric } from "@plane/types";
+import { getThemeMode } from "@plane/utils";
 // plane web components
 import { generateExtendedColors, parseChartData } from "@/components/chart/utils";
 // hooks
@@ -90,7 +91,7 @@ const PriorityChart = observer(function PriorityChart(props: Props) {
     if (!parsedData) return [];
     let parsedBars: TBarItem<string>[];
     const schemaKeys = Object.keys(parsedData.schema);
-    const baseColors = CHART_COLOR_PALETTES[0]?.[resolvedTheme === "dark" ? "dark" : "light"];
+    const baseColors = CHART_COLOR_PALETTES[0]?.[getThemeMode(resolvedTheme) === "dark" ? "dark" : "light"];
     const extendedColors = generateExtendedColors(baseColors ?? [], schemaKeys.length);
     if (chart_model === EChartModels.BASIC) {
       parsedBars = [

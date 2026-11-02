@@ -10,6 +10,7 @@ import { useTheme } from "next-themes";
 // plane imports
 import { useTranslation } from "@plane/i18n";
 import type { THomeWidgetKeys, THomeWidgetProps } from "@plane/types";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkWidgetsAsset from "@/app/assets/empty-state/dashboard/widgets-dark.webp?url";
 import lightWidgetsAsset from "@/app/assets/empty-state/dashboard/widgets-light.webp?url";
@@ -72,7 +73,7 @@ export const DashboardWidgets = observer(function DashboardWidgets() {
   // plane hooks
   const { t } = useTranslation();
   // derived values
-  const noWidgetsResolvedPath = resolvedTheme === "light" ? lightWidgetsAsset : darkWidgetsAsset;
+  const noWidgetsResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightWidgetsAsset : darkWidgetsAsset;
 
   // derived values
   const isWikiApp = pathname.includes(`/${workspaceSlug.toString()}/pages`);

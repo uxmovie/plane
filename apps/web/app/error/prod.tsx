@@ -7,6 +7,7 @@
 import { useTheme } from "next-themes";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
+import { getThemeMode } from "@plane/utils";
 // assets
 import maintenanceModeDarkModeImage from "@/app/assets/instance/maintenance-mode-dark.svg?url";
 import maintenanceModeLightModeImage from "@/app/assets/instance/maintenance-mode-light.svg?url";
@@ -41,7 +42,8 @@ export function ProdErrorComponent({ onGoHome }: ProdErrorComponentProps) {
   const { resolvedTheme } = useTheme();
 
   // derived values
-  const maintenanceModeImage = resolvedTheme === "dark" ? maintenanceModeDarkModeImage : maintenanceModeLightModeImage;
+  const maintenanceModeImage =
+    getThemeMode(resolvedTheme) === "dark" ? maintenanceModeDarkModeImage : maintenanceModeLightModeImage;
 
   return (
     <DefaultLayout>

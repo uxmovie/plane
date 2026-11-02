@@ -5,6 +5,8 @@
  */
 
 import { useTheme } from "next-themes";
+// plane imports
+import { getThemeMode } from "@plane/utils";
 // assets
 import LogoSpinnerDark from "@/app/assets/images/logo-spinner-dark.gif?url";
 import LogoSpinnerLight from "@/app/assets/images/logo-spinner-light.gif?url";
@@ -12,7 +14,7 @@ import LogoSpinnerLight from "@/app/assets/images/logo-spinner-light.gif?url";
 export function LogoSpinner() {
   const { resolvedTheme } = useTheme();
 
-  const logoSrc = resolvedTheme === "dark" ? LogoSpinnerDark : LogoSpinnerLight;
+  const logoSrc = getThemeMode(resolvedTheme) === "dark" ? LogoSpinnerDark : LogoSpinnerLight;
 
   return (
     <div className="flex items-center justify-center">

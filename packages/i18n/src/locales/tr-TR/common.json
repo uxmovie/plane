@@ -84,6 +84,8 @@
   "dark": "Koyu",
   "light_contrast": "Yüksek kontrastlı açık",
   "dark_contrast": "Yüksek kontrastlı koyu",
+  "solid_glass_dark": "Solid Glass (Koyu)",
+  "solid_glass_light": "Solid Glass (Açık)",
   "custom": "Özel tema",
   "select_your_theme": "Temanızı seçin",
   "customize_your_theme": "Temanızı özelleştirin",

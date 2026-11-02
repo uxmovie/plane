@@ -84,6 +84,8 @@
   "dark": "深色",
   "light_contrast": "浅色高对比度",
   "dark_contrast": "深色高对比度",
+  "solid_glass_dark": "Solid Glass (深色)",
+  "solid_glass_light": "Solid Glass (浅色)",
   "custom": "自定义主题",
   "select_your_theme": "选择您的主题",
   "customize_your_theme": "自定义您的主题",

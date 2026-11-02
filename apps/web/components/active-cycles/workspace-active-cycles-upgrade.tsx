@@ -12,7 +12,7 @@ import { MARKETING_PRICING_PAGE_LINK } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { ContentWrapper } from "@plane/blocks/layout";
-import { cn } from "@plane/utils";
+import { cn, getThemeMode } from "@plane/utils";
 // assets
 import ctaL1Dark from "@/app/assets/workspace-active-cycles/cta-l-1-dark.webp?url";
 import ctaL1Light from "@/app/assets/workspace-active-cycles/cta-l-1-light.webp?url";
@@ -75,14 +75,14 @@ export const WorkspaceActiveCyclesUpgrade = observer(function WorkspaceActiveCyc
     userProfile: { data: userProfile },
   } = useUser();
 
-  const isDarkMode = userProfile?.theme.theme === "dark";
+  const isDarkMode = getThemeMode(userProfile?.theme.theme) === "dark";
 
   return (
     <ContentWrapper className="gap-10">
       <div
         className={cn("item-center flex min-h-[25rem] justify-between rounded-xl", {
-          "bg-gradient-to-l from-[#CFCFCF] to-[#212121]": userProfile?.theme.theme === "dark",
-          "bg-gradient-to-l from-[#3b5ec6] to-[#f5f7fe]": userProfile?.theme.theme === "light",
+          "bg-gradient-to-l from-[#CFCFCF] to-[#212121]": getThemeMode(userProfile?.theme.theme) === "dark",
+          "bg-gradient-to-l from-[#3b5ec6] to-[#f5f7fe]": getThemeMode(userProfile?.theme.theme) === "light",
         })}
       >
         <div className="relative flex flex-col justify-center gap-7 px-14 lg:w-1/2">

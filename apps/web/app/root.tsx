@@ -9,7 +9,7 @@ import { Links, Meta, Outlet, Scripts } from "react-router";
 import type { LinksFunction } from "react-router";
 import { ThemeProvider, useTheme } from "next-themes";
 // plane imports
-import { SITE_DESCRIPTION, SITE_NAME } from "@plane/constants";
+import { SITE_DESCRIPTION, SITE_NAME, THEMES } from "@plane/constants";
 // types
 // assets
 import favicon16 from "@/app/assets/favicon/favicon-16x16.png?url";
@@ -31,6 +31,11 @@ import "@fontsource-variable/inter";
 import interVariableWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "@fontsource/material-symbols-rounded";
 import "@fontsource/ibm-plex-mono";
+// Solid Glass themes set their type in Geist; the faces download only when those themes are active.
+// oxlint-disable-next-line import/no-unassigned-import -- side-effect @font-face CSS
+import "@fontsource-variable/geist";
+// oxlint-disable-next-line import/no-unassigned-import -- side-effect @font-face CSS
+import "@fontsource-variable/geist-mono";
 
 const APP_TITLE = "Plane | Simple, extensible, open-source project management tool.";
 
@@ -73,7 +78,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <body suppressHydrationWarning>
         <div id="context-menu-portal" />
         <div id="editor-portal" />
-        <ThemeProvider themes={["light", "dark", "light-contrast", "dark-contrast", "custom"]} defaultTheme="system">
+        <ThemeProvider themes={THEMES} defaultTheme="system">
           {children}
         </ThemeProvider>
         <Scripts />

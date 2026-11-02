@@ -84,6 +84,8 @@
   "dark": "Gelap",
   "light_contrast": "Kontras tinggi terang",
   "dark_contrast": "Kontras tinggi gelap",
+  "solid_glass_dark": "Solid Glass (Gelap)",
+  "solid_glass_light": "Solid Glass (Terang)",
   "custom": "Tema kustom",
   "select_your_theme": "Pilih tema Anda",
   "customize_your_theme": "Sesuaikan tema Anda",

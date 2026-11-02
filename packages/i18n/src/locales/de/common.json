@@ -84,6 +84,8 @@
   "dark": "Dunkel",
   "light_contrast": "Heller hoher Kontrast",
   "dark_contrast": "Dunkler hoher Kontrast",
+  "solid_glass_dark": "Solid Glass (Dunkel)",
+  "solid_glass_light": "Solid Glass (Hell)",
   "custom": "Benutzerdefiniertes Theme",
   "select_your_theme": "Wählen Sie ein Theme",
   "customize_your_theme": "Passen Sie Ihr Theme an",

@@ -84,6 +84,8 @@
   "dark": "다크",
   "light_contrast": "라이트 고대비",
   "dark_contrast": "다크 고대비",
+  "solid_glass_dark": "Solid Glass (다크)",
+  "solid_glass_light": "Solid Glass (라이트)",
   "custom": "사용자 정의 테마",
   "select_your_theme": "테마 선택",
   "customize_your_theme": "테마 사용자 정의",

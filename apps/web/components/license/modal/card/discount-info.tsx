@@ -8,7 +8,7 @@ import { useTheme } from "next-themes";
 // plane imports
 import type { TBillingFrequency } from "@plane/types";
 import { EProductSubscriptionEnum } from "@plane/types";
-import { cn } from "@plane/utils";
+import { cn, getThemeMode } from "@plane/utils";
 
 import ScribbleBlack from "@/app/assets/scribble/scribble-black.svg?url";
 import ScribbleWhite from "@/app/assets/scribble/scribble-white.svg?url";
@@ -51,7 +51,7 @@ export function DiscountInfo({ className, currency, frequency, price, subscripti
       {actualPrice != price && (
         <span className={cn("relative", className)}>
           <img
-            src={resolvedTheme === "dark" ? ScribbleWhite : ScribbleBlack}
+            src={getThemeMode(resolvedTheme) === "dark" ? ScribbleWhite : ScribbleBlack}
             alt="scribble"
             className="absolute top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 scale-x-125"
           />

@@ -7,6 +7,7 @@
 import { useTheme } from "next-themes";
 import { redirect } from "react-router";
 import { useTranslation } from "@plane/i18n";
+import { getThemeMode } from "@plane/utils";
 // assets
 import emptyIssueDark from "@/app/assets/empty-state/search/issues-dark.webp?url";
 import emptyIssueLight from "@/app/assets/empty-state/search/issues-light.webp?url";
@@ -52,7 +53,7 @@ export default function IssueDetailsPage({ loaderData }: Route.ComponentProps) {
     return (
       <div className="flex size-full items-center justify-center">
         <EmptyState
-          image={resolvedTheme === "dark" ? emptyIssueDark : emptyIssueLight}
+          image={getThemeMode(resolvedTheme) === "dark" ? emptyIssueDark : emptyIssueLight}
           title={t("issue.empty_state.issue_detail.title")}
           description={t("issue.empty_state.issue_detail.description")}
           primaryButton={{

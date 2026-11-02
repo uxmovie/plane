@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 // icons
 import { ThoughtsOutline } from "@makeplane/propel/icons";
+import { getThemeMode } from "@plane/utils";
 // images
 import latestFeatures from "@/app/assets/onboarding/onboarding-pages.webp?url";
 
@@ -27,14 +28,14 @@ export function LatestFeatureBlock() {
       </div>
       <div
         className={`mx-auto mt-8 overflow-hidden rounded-md border border-subtle object-cover sm:h-52 sm:w-96 ${
-          resolvedTheme === "dark" ? "bg-surface-1" : "bg-layer-2"
+          getThemeMode(resolvedTheme) === "dark" ? "bg-surface-1" : "bg-layer-2"
         }`}
       >
         <div className="h-[90%]">
           <img
             src={latestFeatures}
             alt="Plane Work items"
-            className={`-mt-2 ml-10 h-full rounded-md ${resolvedTheme === "dark" ? "bg-surface-1" : "bg-layer-2"}`}
+            className={`-mt-2 ml-10 h-full rounded-md ${getThemeMode(resolvedTheme) === "dark" ? "bg-surface-1" : "bg-layer-2"}`}
           />
         </div>
       </div>

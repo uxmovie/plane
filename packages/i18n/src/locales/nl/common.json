@@ -84,6 +84,8 @@
   "dark": "Donker",
   "light_contrast": "Licht hoog contrast",
   "dark_contrast": "Donker hoog contrast",
+  "solid_glass_dark": "Solid Glass (Donker)",
+  "solid_glass_light": "Solid Glass (Licht)",
   "custom": "Aangepast thema",
   "select_your_theme": "Selecteer je thema",
   "customize_your_theme": "Pas je thema aan",

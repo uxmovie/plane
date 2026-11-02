@@ -84,6 +84,8 @@
   "dark": "Oscuro",
   "light_contrast": "Alto contraste claro",
   "dark_contrast": "Alto contraste oscuro",
+  "solid_glass_dark": "Solid Glass (Oscuro)",
+  "solid_glass_light": "Solid Glass (Claro)",
   "custom": "Tema personalizado",
   "select_your_theme": "Selecciona tu tema",
   "customize_your_theme": "Personaliza tu tema",

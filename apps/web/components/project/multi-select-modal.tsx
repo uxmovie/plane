@@ -13,6 +13,7 @@ import { Combobox, ComboboxItem, ComboboxList, ComboboxSearch } from "@makeplane
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Logo } from "@plane/blocks/emoji-icon-picker";
+import { getThemeMode } from "@plane/utils";
 import { CloseOutline } from "@makeplane/propel/icons";
 import { Dialog, DialogActions, DialogContent, DialogMain, DialogTitle } from "@makeplane/propel/components/dialog";
 // assets
@@ -56,7 +57,7 @@ export const ProjectMultiSelectModal = observer(function ProjectMultiSelectModal
     const projectQuery = `${project?.identifier} ${project?.name}`.toLowerCase();
     return projectQuery.includes(searchTerm.toLowerCase());
   });
-  const filteredProjectResolvedPath = resolvedTheme === "light" ? lightProjectAsset : darkProjectAsset;
+  const filteredProjectResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightProjectAsset : darkProjectAsset;
 
   useEffect(() => {
     if (isOpen) setSelectedProjectIds(selectedProjectIdsProp);

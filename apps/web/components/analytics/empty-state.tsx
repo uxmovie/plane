@@ -6,7 +6,7 @@
 
 import { useTheme } from "next-themes";
 // plane package imports
-import { cn } from "@plane/utils";
+import { cn, getThemeMode } from "@plane/utils";
 // assets
 import darkBackgroundAsset from "@/app/assets/empty-state/analytics/empty-grid-background-dark.webp?url";
 import lightBackgroundAsset from "@/app/assets/empty-state/analytics/empty-grid-background-light.webp?url";
@@ -21,7 +21,7 @@ type Props = {
 function AnalyticsEmptyState({ title, description, assetPath, className }: Props) {
   // theme hook
   const { resolvedTheme } = useTheme();
-  const backgroundReolvedPath = resolvedTheme === "light" ? lightBackgroundAsset : darkBackgroundAsset;
+  const backgroundReolvedPath = getThemeMode(resolvedTheme) === "light" ? lightBackgroundAsset : darkBackgroundAsset;
 
   return (
     <div

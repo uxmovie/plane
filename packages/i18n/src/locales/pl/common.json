@@ -84,6 +84,8 @@
   "dark": "Ciemny",
   "light_contrast": "Jasny wysoki kontrast",
   "dark_contrast": "Ciemny wysoki kontrast",
+  "solid_glass_dark": "Solid Glass (Ciemny)",
+  "solid_glass_light": "Solid Glass (Jasny)",
   "custom": "Motyw niestandardowy",
   "select_your_theme": "Wybierz motyw",
   "customize_your_theme": "Dostosuj motyw",

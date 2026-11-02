@@ -13,6 +13,7 @@ import { useTranslation } from "@plane/i18n";
 import type { TIssue } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
 import { Loader } from "@plane/blocks/skeleton";
+import { getThemeMode } from "@plane/utils";
 // assets
 import emptyIssueDark from "@/app/assets/empty-state/search/issues-dark.webp?url";
 import emptyIssueLight from "@/app/assets/empty-state/search/issues-light.webp?url";
@@ -94,7 +95,7 @@ export const IssueDetailsPage = observer(function IssueDetailsPage({ params }: R
   if (error && !isLoading) {
     return (
       <EmptyState
-        image={resolvedTheme === "dark" ? emptyIssueDark : emptyIssueLight}
+        image={getThemeMode(resolvedTheme) === "dark" ? emptyIssueDark : emptyIssueLight}
         title={t("issue.empty_state.issue_detail.title")}
         description={t("issue.empty_state.issue_detail.description")}
         primaryButton={{

@@ -84,6 +84,8 @@
   "dark": "Темна",
   "light_contrast": "Світла з високою контрастністю",
   "dark_contrast": "Темна з високою контрастністю",
+  "solid_glass_dark": "Solid Glass (Темна)",
+  "solid_glass_light": "Solid Glass (Світла)",
   "custom": "Користувацька тема",
   "select_your_theme": "Виберіть тему",
   "customize_your_theme": "Налаштуйте свою тему",

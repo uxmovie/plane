@@ -13,6 +13,7 @@ import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 import { useTranslation } from "@plane/i18n";
 import type { ICycle } from "@plane/types";
 import { Row } from "@plane/blocks/layout";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkActiveCycleAsset from "@/app/assets/empty-state/cycle/active-dark.webp?url";
 import lightActiveCycleAsset from "@/app/assets/empty-state/cycle/active-light.webp?url";
@@ -110,7 +111,8 @@ export const ActiveCycleRoot = observer(function ActiveCycleRoot(props: IActiveC
   const { currentProjectActiveCycleId } = useCycle();
   // derived values
   const cycleId = propsCycleId ?? currentProjectActiveCycleId;
-  const activeCycleResolvedPath = resolvedTheme === "light" ? lightActiveCycleAsset : darkActiveCycleAsset;
+  const activeCycleResolvedPath =
+    getThemeMode(resolvedTheme) === "light" ? lightActiveCycleAsset : darkActiveCycleAsset;
   // fetch cycle details
   const {
     handleFiltersUpdate,

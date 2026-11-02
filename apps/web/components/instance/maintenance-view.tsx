@@ -5,6 +5,8 @@
  */
 
 import { useTheme } from "next-themes";
+// plane imports
+import { getThemeMode } from "@plane/utils";
 // assets
 import maintenanceModeDarkModeImage from "@/app/assets/instance/maintenance-mode-dark.svg?url";
 import maintenanceModeLightModeImage from "@/app/assets/instance/maintenance-mode-light.svg?url";
@@ -17,7 +19,8 @@ export function MaintenanceView() {
   // hooks
   const { resolvedTheme } = useTheme();
   // derived values
-  const maintenanceModeImage = resolvedTheme === "dark" ? maintenanceModeDarkModeImage : maintenanceModeLightModeImage;
+  const maintenanceModeImage =
+    getThemeMode(resolvedTheme) === "dark" ? maintenanceModeDarkModeImage : maintenanceModeLightModeImage;
   return (
     <DefaultLayout>
       <div className="relative container mx-auto flex h-full w-full max-w-xl flex-col items-center justify-center gap-2 gap-y-6 bg-surface-1 text-center">

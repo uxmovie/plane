@@ -12,6 +12,7 @@ import { useTheme } from "next-themes";
 import { useTranslation } from "@plane/i18n";
 import type { ICycle, TCycleEstimateType } from "@plane/types";
 import { Loader } from "@plane/blocks/skeleton";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkChartAsset from "@/app/assets/empty-state/active-cycle/chart-dark.webp?url";
 import lightChartAsset from "@/app/assets/empty-state/active-cycle/chart-light.webp?url";
@@ -38,7 +39,7 @@ export const ActiveCycleProductivity = observer(function ActiveCycleProductivity
   const { getEstimateTypeByCycleId, setEstimateType } = useCycle();
   // derived values
   const estimateType: TCycleEstimateType = (cycle && getEstimateTypeByCycleId(cycle.id)) || "issues";
-  const resolvedPath = resolvedTheme === "light" ? lightChartAsset : darkChartAsset;
+  const resolvedPath = getThemeMode(resolvedTheme) === "light" ? lightChartAsset : darkChartAsset;
 
   const onChange = async (value: TCycleEstimateType) => {
     if (!workspaceSlug || !projectId || !cycle || !cycle.id) return;

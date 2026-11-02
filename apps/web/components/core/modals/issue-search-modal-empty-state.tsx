@@ -9,6 +9,7 @@ import { useTheme } from "next-themes";
 // plane imports
 import { useTranslation } from "@plane/i18n";
 import type { ISearchIssueResponse } from "@plane/types";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkIssuesAsset from "@/app/assets/empty-state/search/issues-dark.webp?url";
 import lightIssuesAsset from "@/app/assets/empty-state/search/issues-light.webp?url";
@@ -30,8 +31,8 @@ export function IssueSearchModalEmptyState({ issues, searchTerm, debouncedSearch
   // plane hooks
   const { t } = useTranslation();
   // derived values
-  const searchResolvedPath = resolvedTheme === "light" ? lightSearchAsset : darkSearchAsset;
-  const issuesResolvedPath = resolvedTheme === "light" ? lightIssuesAsset : darkIssuesAsset;
+  const searchResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightSearchAsset : darkSearchAsset;
+  const issuesResolvedPath = getThemeMode(resolvedTheme) === "light" ? lightIssuesAsset : darkIssuesAsset;
 
   function EmptyStateContainer({ children }: { children: React.ReactNode }) {
     return <div className="flex flex-col items-center justify-center px-3 py-8 text-center">{children}</div>;

@@ -7,6 +7,7 @@
 import { useTheme } from "next-themes";
 // plane imports
 import { useTranslation } from "@plane/i18n";
+import { getThemeMode } from "@plane/utils";
 // assets
 import darkOutlineAsset from "@/app/assets/empty-state/wiki/navigation-pane/outline-dark.webp?url";
 import lightOutlineAsset from "@/app/assets/empty-state/wiki/navigation-pane/outline-light.webp?url";
@@ -15,7 +16,7 @@ export function PageNavigationPaneOutlineTabEmptyState() {
   // theme hook
   const { resolvedTheme } = useTheme();
   // asset resolved path
-  const resolvedPath = resolvedTheme === "light" ? lightOutlineAsset : darkOutlineAsset;
+  const resolvedPath = getThemeMode(resolvedTheme) === "light" ? lightOutlineAsset : darkOutlineAsset;
   // translation
   const { t } = useTranslation();
 

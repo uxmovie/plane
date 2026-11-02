@@ -7,6 +7,7 @@
 import { useTheme } from "next-themes";
 // plane imports
 import { useTranslation } from "@plane/i18n";
+import { getThemeMode } from "@plane/utils";
 // assets
 import githubBlackImage from "@/app/assets/logos/github-black.png?url";
 import githubWhiteImage from "@/app/assets/logos/github-white.png?url";
@@ -16,7 +17,7 @@ export function StarUsOnGitHubLink() {
   const { t } = useTranslation();
   // hooks
   const { resolvedTheme } = useTheme();
-  const imageSrc = resolvedTheme === "dark" ? githubWhiteImage : githubBlackImage;
+  const imageSrc = getThemeMode(resolvedTheme) === "dark" ? githubWhiteImage : githubBlackImage;
 
   return (
     <a

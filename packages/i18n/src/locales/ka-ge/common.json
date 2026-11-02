@@ -84,6 +84,8 @@
   "dark": "მუქი",
   "light_contrast": "ღია მაღალი კონტრასტით",
   "dark_contrast": "მუქი მაღალი კონტრასტით",
+  "solid_glass_dark": "Solid Glass (მუქი)",
+  "solid_glass_light": "Solid Glass (ღია)",
   "custom": "მორგებული თემა",
   "select_your_theme": "აირჩიეთ თქვენი თემა",
   "customize_your_theme": "მორგეთ თქვენი თემა",

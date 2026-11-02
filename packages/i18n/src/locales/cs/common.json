@@ -84,6 +84,8 @@
   "dark": "Tmavé",
   "light_contrast": "Světlý vysoký kontrast",
   "dark_contrast": "Tmavý vysoký kontrast",
+  "solid_glass_dark": "Solid Glass (Tmavé)",
+  "solid_glass_light": "Solid Glass (Světlé)",
   "custom": "Vlastní téma",
   "select_your_theme": "Vyberte téma",
   "customize_your_theme": "Přizpůsobte si téma",

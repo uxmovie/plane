@@ -1,0 +1,419 @@
+/*
+ * Solid Glass themes: `solid-glass-dark` and `solid-glass-light`.
+ *
+ * A port of the Solid Glass material (https://github.com/deeplethe/solid-glass, MIT) onto
+ * propel's token system. Solid Glass is written for shadcn/ui and finds its parts by
+ * `data-slot`; Plane's parts are found here by the propel tokens they already paint with
+ * (canvas → surface → layer, the overlay/raised shadows, accent-primary), so components
+ * need no changes.
+ *
+ * The material, in Solid Glass's own four rules:
+ *   1. The finish is at the edge: a line of light along the top, a hairline round it,
+ *      a shadow gathered underneath. Never a gradient across the face.
+ *   2. Heavy, not airy: neutral grey faces; blur softens what is behind without tinting it.
+ *   3. Depth is thickness: panel (the app shell) < card (raised) < popover (menus, dialogs).
+ *   4. One state: highlighted, chosen and held-open all wear the same small pane of clear glass.
+ *
+ * Both theme names contain "dark"/"light", so propel's `[data-theme*="dark"]` /
+ * `[data-theme*="light"]` variants (palettes, labels, states) still apply underneath;
+ * this file only re-points the derived tokens and adds the finish.
+ *
+ * Tokens live in `@layer base` after propel's, so they win at equal specificity. The
+ * finish rules are unlayered on purpose (as in Solid Glass): they only set box-shadow,
+ * backdrop-filter, border colour and custom properties, which no state utility toggles.
+ * Background colours are never set unlayered, so hover/active utilities keep working.
+ */
+
+/* ---- The panes in the dark: Solid Glass as designed ------------------------------- */
+
+@layer base {
+  :root[data-theme="solid-glass-dark"] {
+    color-scheme: dark;
+
+    /* Solid Glass's own values */
+    --sg-page: oklch(0.16 0 0);
+    --sg-ink: oklch(0.94 0 0);
+    --sg-ink-foreground: oklch(0.18 0 0);
+    --sg-tint: oklch(1 0 0); /* what the panes are lit with: clear glass over a dark page */
+    --sg-panel: color-mix(in srgb, oklch(1 0 0) 4.5%, var(--sg-page));
+    --sg-card: color-mix(in srgb, oklch(0.31 0 0) 46%, var(--sg-panel));
+    --sg-popover: oklch(0.22 0 0 / 96%);
+    --sg-popover-opaque: oklch(0.22 0 0);
+    --sg-link: oklch(0.76 0.12 250);
+
+    --sg-glass-rim: oklch(1 0 0 / 16%);
+    --sg-glass-inner: oklch(1 0 0 / 4%);
+    --sg-glass-edge: oklch(1 0 0 / 6%);
+    --sg-popover-edge: oklch(1 0 0 / 7%);
+    --sg-popover-under: oklch(0 0 0 / 0%);
+    --sg-glass-shade: oklch(0 0 0 / 60%);
+    --sg-glass-contact: oklch(0 0 0 / 10%);
+    --sg-glass-lift: oklch(0 0 0 / 22%);
+    --sg-control-rim: oklch(1 0 0 / 11%);
+    --sg-state-rim: oklch(1 0 0 / 11%);
+    --sg-state-edge: oklch(1 0 0 / 6%);
+    --sg-primary-rim: oklch(1 0 0);
+    --sg-primary-under: oklch(0 0 0 / 22%);
+    --sg-primary-inner: oklch(0 0 0 / 7%);
+    --sg-field-rim: oklch(1 0 0 / 15%);
+    --sg-blur: blur(26px);
+    --sg-blur-control: blur(14px);
+    --sg-light-1: transparent;
+    --sg-light-2: transparent;
+    --sg-light-3: transparent;
+
+    /* Canvas → surface → layer. Opaque, because propel paints modals and menus with the
+       same tokens: each is the glass composited over what it sits on. */
+    --bg-canvas: var(--sg-page);
+    --bg-surface-1: var(--sg-panel);
+    --bg-surface-2: color-mix(in srgb, var(--sg-tint) 7%, var(--sg-page));
+    --bg-layer-1: color-mix(in srgb, var(--sg-tint) 6%, var(--sg-panel));
+    --bg-layer-1-hover: color-mix(in srgb, var(--sg-tint) 10%, var(--sg-panel));
+    --bg-layer-1-active: color-mix(in srgb, var(--sg-tint) 13%, var(--sg-panel));
+    --bg-layer-1-selected: color-mix(in srgb, var(--sg-tint) 11%, var(--sg-panel));
+    --bg-layer-2: color-mix(in srgb, var(--sg-tint) 7%, var(--sg-panel));
+    --bg-layer-2-hover: color-mix(in srgb, var(--sg-tint) 11%, var(--sg-panel));
+    --bg-layer-2-active: color-mix(in srgb, var(--sg-tint) 14%, var(--sg-panel));
+    --bg-layer-2-selected: color-mix(in srgb, var(--sg-tint) 13%, var(--sg-panel));
+    --bg-layer-3: color-mix(in srgb, var(--sg-tint) 10%, var(--sg-panel));
+    --bg-layer-3-hover: color-mix(in srgb, var(--sg-tint) 14%, var(--sg-panel));
+    --bg-layer-3-active: color-mix(in srgb, var(--sg-tint) 17%, var(--sg-panel));
+    --bg-layer-3-selected: color-mix(in srgb, var(--sg-tint) 16%, var(--sg-panel));
+    --bg-layer-transparent: transparent;
+    --bg-layer-transparent-hover: oklch(1 0 0 / 8%);
+    --bg-layer-transparent-active: oklch(1 0 0 / 11%);
+    --bg-layer-transparent-selected: oklch(1 0 0 / 7%);
+    --bg-layer-disabled: color-mix(in srgb, var(--sg-tint) 5%, var(--sg-panel));
+    --bg-backdrop: oklch(0 0 0 / 55%);
+    --bg-inverse: var(--sg-ink);
+    --bg-inverse-hover: oklch(0.88 0 0);
+    --bg-inverse-active: oklch(0.84 0 0);
+    --bg-inverse-selected: oklch(0.84 0 0);
+
+    /* The ink: what asks to be pressed is a solid pane the colour of the text. Colour is
+       kept for links and for what has finished, failed or needs attention. */
+    --bg-accent-primary: color-mix(in oklch, var(--sg-ink) 86%, transparent);
+    --bg-accent-primary-hover: color-mix(in oklch, var(--sg-ink) 76%, transparent);
+    --bg-accent-primary-active: color-mix(in oklch, var(--sg-ink) 70%, transparent);
+    --bg-accent-subtle: oklch(1 0 0 / 7%);
+    --bg-accent-subtle-hover: oklch(1 0 0 / 10%);
+    --bg-accent-subtle-active: oklch(1 0 0 / 13%);
+
+    --border-subtle: oklch(1 0 0 / 8%);
+    --border-subtle-1: oklch(1 0 0 / 11%);
+    --border-strong: oklch(1 0 0 / 14%);
+    --border-strong-1: oklch(1 0 0 / 20%);
+    --border-disabled: oklch(1 0 0 / 6%);
+    --border-inverse: var(--sg-page);
+    /* Where the keyboard is, and the field being typed into: a brighter line, not a hue. */
+    --border-accent-strong: oklch(1 0 0 / 42%);
+    --border-accent-subtle: oklch(1 0 0 / 16%);
+
+    --txt-primary: oklch(0.985 0 0);
+    --txt-secondary: oklch(0.86 0 0);
+    --txt-tertiary: oklch(0.72 0 0);
+    --txt-placeholder: oklch(0.58 0 0);
+    --txt-disabled: oklch(0.46 0 0);
+    --txt-inverse: var(--sg-ink-foreground);
+    --txt-accent-primary: var(--sg-link);
+    --txt-accent-secondary: oklch(0.7 0.11 250);
+    --txt-link-primary: var(--sg-link);
+    --txt-link-primary-hover: oklch(0.84 0.09 250);
+    --txt-link-secondary: oklch(0.72 0 0);
+
+    --txt-icon-primary: oklch(0.985 0 0);
+    --txt-icon-secondary: oklch(0.86 0 0);
+    --txt-icon-tertiary: oklch(0.72 0 0);
+    --txt-icon-placeholder: oklch(0.58 0 0);
+    --txt-icon-disabled: oklch(0.46 0 0);
+    --txt-icon-inverse: var(--sg-ink-foreground);
+    --txt-icon-accent-primary: var(--sg-link);
+    --txt-icon-accent-subtle: oklch(0.6 0.08 250);
+  }
+
+  /* ---- The panes in daylight -------------------------------------------------------- */
+
+  :root[data-theme="solid-glass-light"] {
+    color-scheme: light;
+
+    --sg-page: oklch(0.925 0.007 265);
+    --sg-ink: oklch(0.2 0 0);
+    --sg-ink-foreground: oklch(0.985 0 0);
+    /* On white panes clear glass would be white on white: the state is the smoked kind. */
+    --sg-tint: oklch(0.3 0.02 265);
+    --sg-panel: color-mix(in srgb, oklch(0.975 0.004 265) 44%, var(--sg-page));
+    --sg-card: color-mix(in srgb, oklch(0.98 0.004 265) 60%, var(--sg-panel));
+    --sg-popover: oklch(0.985 0.003 265 / 96%);
+    --sg-popover-opaque: oklch(0.985 0.003 265);
+    --sg-link: oklch(0.5 0.17 255);
+
+    --sg-glass-rim: oklch(1 0 0 / 90%);
+    --sg-glass-inner: oklch(1 0 0 / 35%);
+    --sg-glass-edge: oklch(0.38 0.03 265 / 10%);
+    --sg-popover-edge: oklch(0.38 0.03 265 / 22%);
+    --sg-popover-under: oklch(0.38 0.03 265 / 16%);
+    --sg-glass-shade: oklch(0.3 0.06 265 / 28%);
+    --sg-glass-contact: oklch(0.25 0.03 265 / 6%);
+    --sg-glass-lift: oklch(0.25 0.03 265 / 14%);
+    --sg-control-rim: oklch(1 0 0 / 80%);
+    --sg-state-rim: oklch(1 0 0 / 85%);
+    --sg-state-edge: oklch(0.3 0.02 265 / 13%);
+    --sg-primary-rim: oklch(1 0 0 / 30%);
+    --sg-primary-under: oklch(0 0 0 / 45%);
+    --sg-primary-inner: oklch(1 0 0 / 7%);
+    --sg-field-rim: oklch(1 0 0);
+    --sg-blur: blur(26px) saturate(180%);
+    --sg-blur-control: blur(14px);
+    /* Three faint sources of light under the glass. Dark has none. */
+    --sg-light-1: oklch(0.68 0.13 165 / 7%);
+    --sg-light-2: oklch(0.75 0.08 240 / 11%);
+    --sg-light-3: oklch(0.68 0.13 165 / 4%);
+
+    --bg-canvas: var(--sg-page);
+    --bg-surface-1: var(--sg-panel);
+    --bg-surface-2: color-mix(in srgb, var(--sg-tint) 3%, var(--sg-panel));
+    --bg-layer-1: var(--sg-card);
+    --bg-layer-1-hover: color-mix(in srgb, var(--sg-tint) 6%, var(--sg-card));
+    --bg-layer-1-active: color-mix(in srgb, var(--sg-tint) 10%, var(--sg-card));
+    --bg-layer-1-selected: color-mix(in srgb, var(--sg-tint) 9%, var(--sg-card));
+    /* A control is clear glass: brighter than the pane it sits on. */
+    --bg-layer-2: color-mix(in srgb, oklch(1 0 0) 55%, var(--sg-panel));
+    --bg-layer-2-hover: color-mix(in srgb, var(--sg-tint) 5%, var(--bg-layer-2));
+    --bg-layer-2-active: color-mix(in srgb, var(--sg-tint) 9%, var(--bg-layer-2));
+    --bg-layer-2-selected: color-mix(in srgb, var(--sg-tint) 8%, var(--bg-layer-2));
+    --bg-layer-3: color-mix(in srgb, var(--sg-tint) 7%, var(--sg-panel));
+    --bg-layer-3-hover: color-mix(in srgb, var(--sg-tint) 10%, var(--sg-panel));
+    --bg-layer-3-active: color-mix(in srgb, var(--sg-tint) 13%, var(--sg-panel));
+    --bg-layer-3-selected: color-mix(in srgb, var(--sg-tint) 12%, var(--sg-panel));
+    --bg-layer-transparent: transparent;
+    --bg-layer-transparent-hover: oklch(0.3 0.02 265 / 10%);
+    --bg-layer-transparent-active: oklch(0.3 0.02 265 / 14%);
+    --bg-layer-transparent-selected: oklch(0.3 0.02 265 / 9%);
+    --bg-layer-disabled: color-mix(in srgb, var(--sg-tint) 8%, var(--sg-panel));
+    --bg-backdrop: oklch(0.25 0.03 265 / 35%);
+    --bg-inverse: var(--sg-ink);
+    --bg-inverse-hover: oklch(0.28 0 0);
+    --bg-inverse-active: oklch(0.34 0 0);
+    --bg-inverse-selected: oklch(0.34 0 0);
+
+    --bg-accent-primary: color-mix(in oklch, var(--sg-ink) 88%, transparent);
+    --bg-accent-primary-hover: color-mix(in oklch, var(--sg-ink) 78%, transparent);
+    --bg-accent-primary-active: color-mix(in oklch, var(--sg-ink) 72%, transparent);
+    --bg-accent-subtle: oklch(0.3 0.02 265 / 9%);
+    --bg-accent-subtle-hover: oklch(0.3 0.02 265 / 12%);
+    --bg-accent-subtle-active: oklch(0.3 0.02 265 / 15%);
+
+    --border-subtle: oklch(0.3 0.02 265 / 11%);
+    --border-subtle-1: oklch(0.3 0.02 265 / 14%);
+    --border-strong: oklch(0.3 0.02 265 / 18%);
+    --border-strong-1: oklch(0.3 0.02 265 / 26%);
+    --border-disabled: oklch(0.3 0.02 265 / 8%);
+    --border-inverse: oklch(1 0 0);
+    --border-accent-strong: oklch(0.2 0 0 / 50%);
+    --border-accent-subtle: oklch(0.3 0.02 265 / 22%);
+
+    --txt-primary: oklch(0.16 0 0);
+    --txt-secondary: oklch(0.3 0 0);
+    --txt-tertiary: oklch(0.47 0 0);
+    --txt-placeholder: oklch(0.58 0 0);
+    --txt-disabled: oklch(0.68 0 0);
+    --txt-inverse: var(--sg-ink-foreground);
+    --txt-accent-primary: var(--sg-link);
+    --txt-accent-secondary: oklch(0.56 0.15 255);
+    --txt-link-primary: var(--sg-link);
+    --txt-link-primary-hover: oklch(0.42 0.15 255);
+    --txt-link-secondary: oklch(0.47 0 0);
+
+    --txt-icon-primary: oklch(0.16 0 0);
+    --txt-icon-secondary: oklch(0.3 0 0);
+    --txt-icon-tertiary: oklch(0.47 0 0);
+    --txt-icon-placeholder: oklch(0.58 0 0);
+    --txt-icon-disabled: oklch(0.68 0 0);
+    --txt-icon-inverse: var(--sg-ink-foreground);
+    --txt-icon-accent-primary: var(--sg-link);
+    --txt-icon-accent-subtle: oklch(0.62 0.1 255);
+  }
+
+  /* ---- Shared by both: type and corners --------------------------------------------- */
+
+  :root[data-theme^="solid-glass"] {
+    --font-body:
+      "Geist Variable", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+    --font-heading: var(--font-body);
+    --font-code: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* A pane is rounded more than a control, a control a step less: never a pill. */
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --control-radius-sm: 0.4375rem;
+    --control-radius-md: 0.5rem;
+    --control-radius-lg: 0.5rem;
+    --control-radius-xl: 0.625rem;
+    --control-radius-2xl: 0.625rem;
+  }
+}
+
+/* ---- The material ----------------------------------------------------------------------
+
+   Everything below is scoped to the two themes and unlayered (see the header). */
+
+/* The page: even and unlit in the dark; in daylight, three faint lights under the glass. */
+[data-theme^="solid-glass"] .bg-canvas {
+  background-image:
+    radial-gradient(62rem 42rem at 12% -6rem, var(--sg-light-1), transparent 62%),
+    radial-gradient(52rem 38rem at 92% 4rem, var(--sg-light-2), transparent 60%),
+    radial-gradient(64rem 46rem at 55% 110%, var(--sg-light-3), transparent 62%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* The editor sets its own type (`--font-style`, Inter; code blocks in JetBrains Mono). Its
+   sans setting follows the theme's face; the serif and monospace choices are left alone. */
+[data-theme^="solid-glass"] .editor-container:not(.serif):not(.monospace) {
+  --font-style: var(--font-body);
+}
+[data-theme^="solid-glass"] .ProseMirror pre {
+  font-family: var(--font-code);
+}
+
+/* Thinnest: the pane the app is laid out in. Its hairline is its border; its line of
+   light is drawn over the content (sidebar and main paint opaque faces right up to the
+   edge, which would hide an inset shadow on the pane itself). */
+[data-theme^="solid-glass"] .app-shell {
+  border-color: var(--sg-glass-edge);
+  box-shadow:
+    0 1px 2px var(--sg-glass-contact),
+    0 12px 32px -14px var(--sg-glass-shade);
+}
+[data-theme^="solid-glass"] .app-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 var(--sg-glass-rim),
+    inset 0 0 0 1px var(--sg-glass-inner);
+}
+
+/* A card: what propel lifts with a raised shadow. Rim on top, a contact shadow and a soft
+   shade under it; Tailwind's ring is kept so focus is still drawn. */
+[data-theme^="solid-glass"] :is(.shadow-raised-100, .shadow-raised-200) {
+  box-shadow:
+    inset 0 1px 0 var(--sg-glass-rim),
+    0 1px 2px var(--sg-glass-contact),
+    0 8px 20px -12px var(--sg-glass-shade),
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000);
+}
+
+/* Thickest: menus, popovers, tooltips and dialogs. Nearly opaque smoked glass, blurred,
+   lifted furthest off the page. The border stays for layout but takes the face's colour:
+   the hairline is drawn outside, as a shadow. */
+[data-theme^="solid-glass"] :is(.shadow-overlay-100, .shadow-overlay-200, .shadow-raised-300) {
+  background-color: var(--sg-popover);
+  border-color: transparent;
+  -webkit-backdrop-filter: var(--sg-blur);
+  backdrop-filter: var(--sg-blur);
+  box-shadow:
+    inset 0 1px 0 var(--sg-glass-rim),
+    inset 0 -1px 0 var(--sg-popover-under),
+    0 0 0 1px var(--sg-popover-edge),
+    0 24px 60px -18px var(--sg-glass-shade),
+    0 6px 16px -6px var(--sg-glass-lift);
+}
+
+/* What is behind a dialog goes soft, not just dark. */
+[data-theme^="solid-glass"] .bg-backdrop {
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* The button that asks to be pressed: a solid pane the colour of the ink, lit along its
+   top edge, shaded along its bottom one. Pressed, it sits down: the shadow under it goes. */
+[data-theme^="solid-glass"]
+  :is(button, a, [role="button"]).bg-accent-primary:not(:disabled):not([aria-disabled="true"]) {
+  -webkit-backdrop-filter: var(--sg-blur-control);
+  backdrop-filter: var(--sg-blur-control);
+  box-shadow:
+    inset 0 1px 0 var(--sg-primary-rim),
+    inset 0 -1px 0 var(--sg-primary-under),
+    inset 0 0 0 1px var(--sg-primary-inner),
+    0 1px 2px var(--sg-glass-contact),
+    0 8px 18px -9px var(--sg-glass-shade),
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000);
+}
+[data-theme^="solid-glass"] :is(button, a, [role="button"]).bg-accent-primary:not(:disabled):active {
+  box-shadow:
+    inset 0 1px 0 var(--sg-primary-rim),
+    inset 0 -1px 0 var(--sg-primary-under),
+    inset 0 0 0 1px var(--sg-primary-inner),
+    0 1px 1px var(--sg-glass-contact),
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000);
+}
+
+/* The ink is light in the dark and dark in daylight, so whatever sits on it — a label, the
+   tick in a checked box, the dot of a radio — takes the ink's foreground rather than the
+   fixed white propel puts on colour. Red, green and amber fills keep their white. */
+[data-theme^="solid-glass"] [class*="bg-accent-primary"] {
+  --txt-on-color: var(--sg-ink-foreground);
+  --txt-icon-on-color: var(--sg-ink-foreground);
+}
+
+/* Small things filled with the ink — a checked box, a switch that is on, a progress bar —
+   are the same pane without the shadow a button stands on. */
+[data-theme^="solid-glass"]
+  :is(.bg-accent-primary, [data-checked].data-checked\:bg-accent-primary):not(:is(button, a, [role="button"])) {
+  box-shadow:
+    inset 0 1px 0 var(--sg-primary-rim),
+    inset 0 -1px 0 color-mix(in oklch, var(--sg-primary-under) 45%, transparent);
+}
+
+/* A field is a pane of clear glass to type on: a line of light inside its top edge. */
+[data-theme^="solid-glass"]
+  :is(.group\/control, input.border, input[class*="border-"], textarea.border, textarea[class*="border-"]):not(
+    [type="checkbox"]
+  ):not([type="radio"]) {
+  box-shadow:
+    inset 0 1px 0 var(--sg-field-rim),
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000);
+}
+
+/* The one state. What is highlighted in a menu, chosen in a list or marked as the current
+   page is a small pane of clear glass: its faint fill (the token), a line of light along
+   the top and a hairline round it. No gradient and no shadow, or a row reads as a button. */
+[data-theme^="solid-glass"]
+  :is(
+    [role="menu"] [data-highlighted],
+    [role="listbox"] [data-highlighted],
+    [role="option"][data-highlighted],
+    [cmdk-item][data-selected="true"],
+    .bg-layer-transparent-selected,
+    .bg-layer-1-selected,
+    .bg-layer-2-selected,
+    .bg-layer-3-selected,
+    .bg-accent-subtle
+  ) {
+  box-shadow:
+    inset 0 1px 0 var(--sg-state-rim),
+    inset 0 0 0 1px var(--sg-state-edge);
+}
+
+/* Without the blur, for a reader whose system asks for less transparency: the panes turn
+   opaque and keep their rim and shadow, which is most of what they were. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme^="solid-glass"] :is(.shadow-overlay-100, .shadow-overlay-200, .shadow-raised-300) {
+    background-color: var(--sg-popover-opaque);
+  }
+  [data-theme^="solid-glass"]
+    :is(.shadow-overlay-100, .shadow-overlay-200, .shadow-raised-300, .bg-backdrop, .bg-accent-primary) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
